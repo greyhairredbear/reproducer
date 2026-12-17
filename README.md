@@ -4,6 +4,8 @@ A field-level `@Schema(implementation = ...)` is merged with the schema of the r
 
 ## Bug 1: the component schema is overwritten
 
+Issue: https://github.com/smallrye/smallrye-open-api/issues/2772
+
 Affected versions: 4.3.5 and 4.4.1.
 
 When the class that declares the field has a class-level `@Schema`, the field's `description` and `nullable` are written into the component schema of the referenced class. All other fields that reference this component get the same `nullable` value. The type of the referenced schema does not matter.
@@ -11,6 +13,8 @@ When the class that declares the field has a class-level `@Schema`, the field's 
 In this reproducer, `Depot` has a class-level `@Schema`. `Depot.location` overwrites `components.schemas.Location`, and the required `Visit.location` gets the `nullable` value of `Depot.location`. On 4.3.5, `Visit.location` becomes nullable.
 
 ## Bug 2: `nullable = true` is lost for array schemas
+
+Issue: https://github.com/smallrye/smallrye-open-api/issues/2773
 
 Affected versions: 4.4.1. Version 4.3.5 is correct.
 
